@@ -1,5 +1,7 @@
 {
   config,
+  lib,
+  pkgs,
   theme,
   ...
 }: let
@@ -36,6 +38,10 @@ in {
       url."git@github.com:".insteadOf = "https://github.com/";
     };
   };
+
+  home.file.".config/nix/.git/hooks/pre-commit".source = pkgs.writeShellScript "pre-commit" ''
+    exec ${lib.getExe pkgs.alejandra} --check --quiet .
+  '';
 
   home.file.".ssh/allowed_signers".text = ''
     j@jacksonwc.com namespaces="git" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOUfVjN3hYmmXaDlfw0si0aKKHnjViSW5fQ5KynxVcZC
