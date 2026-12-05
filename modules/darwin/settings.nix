@@ -22,5 +22,11 @@
     reattach = true;
   };
 
+  system.activationScripts.postActivation.text = ''
+    mkdir -p /nix/.fseventsd
+    touch /nix/.fseventsd/ignore
+    rm -f /nix/.fseventsd/no_log
+  '';
+
   system.stateVersion = 6;
 }
