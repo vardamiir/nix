@@ -38,6 +38,11 @@
     };
 
     rex.url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
+
+    claude-code = {
+      url = "github:sadjow/claude-code-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = {
@@ -48,6 +53,7 @@
     homebrew-cask,
     homebrew-tinycast,
     rex,
+    claude-code,
     ...
   }: let
     user = "jackson";
@@ -60,6 +66,8 @@
 
       modules = [
         ./modules/darwin
+
+        {nixpkgs.overlays = [claude-code.overlays.default];}
 
         nix-homebrew.darwinModules.nix-homebrew
         ({config, ...}: {
