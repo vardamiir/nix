@@ -12,6 +12,23 @@ return {
 				capabilities = require("cmp_nvim_lsp").default_capabilities(),
 			})
 
+			local flake = '(builtins.getFlake "' .. vim.fn.expand("~/.config/nix") .. '")'
+			local host = flake .. '.darwinConfigurations."Jacksons-MacBook-Pro"'
+
+			vim.lsp.config("nixd", {
+				settings = {
+					nixd = {
+						nixpkgs = { expr = host .. ".pkgs" },
+						options = {
+							["nix-darwin"] = { expr = host .. ".options" },
+							["home-manager"] = {
+								expr = host .. ".options.home-manager.users.type.getSubOptions []",
+							},
+						},
+					},
+				},
+			})
+
 			local servers = {
 				"nixd",
 				"ts_ls",
