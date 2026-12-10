@@ -5,12 +5,24 @@
 }: let
   grimoire = "${config.home.homeDirectory}/.grimoire";
   link = config.lib.file.mkOutOfStoreSymlink;
-in {
-  home.file = {
-    ".claude/CLAUDE.md".source = link "${grimoire}/rules.md";
-    ".gemini/config/GEMINI.md".source = link "${grimoire}/rules.md";
-    ".gemini/config/skills".source = link "${grimoire}/skills";
+
+  memory = {
+    nix = ".config/nix";
   };
+
+  project = checkout: lib.replaceStrings ["/" "."] ["-" "-"] "${config.home.homeDirectory}/${checkout}";
+in {
+  home.file =
+    {
+      ".claude/CLAUDE.md".source = link "${grimoire}/rules.md";
+      ".gemini/config/GEMINI.md".source = link "${grimoire}/rules.md";
+      ".gemini/config/skills".source = link "${grimoire}/skills";
+    }
+    // lib.mapAttrs' (name: checkout:
+      lib.nameValuePair ".claude/projects/${project checkout}/memory" {
+        source = link "${grimoire}/${name}";
+      })
+    memory;
 
   home.activation.grimoireSkills = lib.hm.dag.entryAfter ["writeBoundary"] ''
     skills="$HOME/.claude/skills"

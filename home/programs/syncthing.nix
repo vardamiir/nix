@@ -26,6 +26,15 @@
           ".obsidian/workspace-mobile.json"
         ];
       };
+      folders.grimoire = {
+        label = "Grimoire";
+        path = "${config.home.homeDirectory}/.grimoire";
+        devices = ["Intersect"];
+        versioning = {
+          type = "trashcan";
+          params.cleanoutDays = "30";
+        };
+      };
     };
   };
 }
